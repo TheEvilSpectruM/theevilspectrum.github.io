@@ -98,6 +98,44 @@
       text-decoration: none;
     }
 
+    /* UI Design Portfolio */
+
+    .portfolio {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #0f0;
+      box-sizing: border-box;
+      opacity: 0;
+      animation: fadeIn 0.5s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     @media (max-width: 600px) {
       body {
         font-size: 1.1em;
@@ -105,6 +143,15 @@
 
       .terminal {
         padding: 0 10px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .portfolio {
+        padding: 0 15px;
       }
     }
   </style>
@@ -117,6 +164,11 @@
   <div class="projects">
     <h2 id="projects-title"></h2>
     <ul id="projects-list"></ul>
+  </div>
+
+  <div class="portfolio">
+    <h2 id="portfolio-title"></h2>
+    <div class="gallery" id="portfolio-gallery"></div>
   </div>
 
   <div class="links">
@@ -159,6 +211,17 @@
         text: "EVIL INTERACTIVES",
         url: "https://www.roblox.com/communities/185000071/Evil-Interactives"
       }
+    ];
+
+    const portfolio = [
+      "images/1.webp",
+      "images/2.webp",
+      "images/3.webp",
+      "images/4.webp",
+      "images/5.webp",
+      "images/6.webp",
+      "images/7.webp",
+      "images/8.webp"
     ];
 
     // Animation d'écriture
@@ -209,6 +272,23 @@
       }
     }
 
+    // Affichage du portfolio
+    function showPortfolio() {
+      const gallery = document.getElementById("portfolio-gallery");
+
+      portfolio.forEach((src, index) => {
+        const img = document.createElement("img");
+
+        img.src = src;
+        img.alt = "UI Design";
+        img.draggable = false;
+        img.loading = "lazy";
+        img.style.animationDelay = `${index * 0.1}s`;
+
+        gallery.appendChild(img);
+      });
+    }
+
     // Animation principale
     async function start() {
       const terminal = document.getElementById("terminal");
@@ -228,7 +308,7 @@
 
       await typeText(
         line2,
-        "Roblox Studio Developper"
+        "Roblox Studio Developer & UI Designer"
       );
 
       await typeText(
@@ -237,6 +317,13 @@
       );
 
       await typeList("projects-list", projects);
+
+      await typeText(
+        document.getElementById("portfolio-title"),
+        "UI Design Portfolio"
+      );
+
+      showPortfolio();
 
       await typeText(
         document.getElementById("links-title"),
