@@ -107,17 +107,17 @@
     }
 
     .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      align-items: start;
+      column-count: 2;
+      column-gap: 12px;
+      column-fill: balance;
     }
 
     .gallery img {
       display: block;
       width: 100%;
       height: auto;
-      border: 1px solid #0f0;
+      margin-bottom: 12px;
+      break-inside: avoid;
       box-sizing: border-box;
       opacity: 0;
       animation: fadeIn 0.5s ease forwards;
@@ -146,8 +146,7 @@
       }
 
       .gallery {
-        grid-template-columns: 1fr;
-        gap: 15px;
+        column-count: 1;
       }
 
       .portfolio {
@@ -214,15 +213,16 @@
     ];
 
     const portfolio = [
-  "1.png",
-  "2.png",
-  "3.png",
-  "4.png",
-  "5.png",
-  "6.png",
-  "7.png",
-  "8.png"
-];
+      "1.png",
+      "2.png",
+      "3.png",
+      "4.png",
+      "5.png",
+      "6.png",
+      "7.png",
+      "8.png"
+    ];
+
     // Animation d'écriture
     function typeText(element, text) {
       return new Promise(resolve => {
@@ -281,7 +281,6 @@
         img.src = src;
         img.alt = "UI Design";
         img.draggable = false;
-        img.loading = "lazy";
         img.style.animationDelay = `${index * 0.1}s`;
 
         gallery.appendChild(img);
